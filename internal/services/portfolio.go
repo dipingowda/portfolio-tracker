@@ -7,9 +7,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dipingowda/Portfolio Tracker/internal/models"
-	"go.mongodb.org/mongo-driver/bson"
-	"go.mongodb.org/mongo-driver/mongo"
+	"github.com/dipingowda/portfolio-tracker/internal/models"
+	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 type PortfolioService struct {
@@ -18,9 +19,11 @@ type PortfolioService struct {
 
 func NewPortfolioService(db *mongo.Database) *PortfolioService {
 	c := db.Collection("positions")
+	// index: userId+symbol recommended (create in init if you want)
 	return &PortfolioService{col: c}
 }
 
+// Upsert a holding (add or update)
 func (s *PortfolioService) UpsertHolding(ctx context.Context, h models.Holding) error {
 	if h.UserID == "" || h.Symbol == "" {
 		return errors.New("missing userId or symbol")
@@ -33,9 +36,9 @@ func (s *PortfolioService) UpsertHolding(ctx context.Context, h models.Holding) 
 	return err
 }
 
-func optionsUpsert() *mongo.UpdateOptions {
+func optionsUpsert() options.Lister[options.UpdateOneOptions] {
 	up := true
-	return &mongo.UpdateOptions{Upsert: &up}
+	return options.UpdateOne().SetUpsert(up)
 }
 
 // Get holdings

@@ -3,25 +3,25 @@ package models
 import "time"
 
 type Holding struct {
-	UserID   string    `bson:"user_id" json:"userId"`
+	UserID   string    `bson:"userId" json:"userId"`
 	Symbol   string    `bson:"symbol" json:"symbol"`
-	Quantity int       `bson:"quantity" json:"quantity"`
-	BuyPrice float64   `bson:"buy_price" json:"buyPrice"`
-	BuyDate  time.Time `bson:"buy_date" json:"buyDate"`
+	Quantity float64   `bson:"quantity" json:"quantity"`
+	BuyPrice float64   `bson:"buyPrice" json:"buyPrice"`
+	AddedAt  time.Time `bson:"addedAt" json:"addedAt"`
 }
 
 type PortfolioView struct {
-	UserID      string    `json:"userId"`
-	Holdings    []Holding `json:"holdings"`
-	TotalCost   float64   `json:"totalCost"`
-	TotalValue  float64   `json:"totalValue"`
-	TotalPnL    float64   `json:"totalPnL"`
-	TotalPnLPct float64   `json:"totalPnLPct"`
+	UserID      string        `json:"userId"`
+	Holdings    []HoldingView `json:"holdings"`
+	TotalCost   float64       `json:"totalCost"`
+	TotalValue  float64       `json:"totalValue"`
+	TotalPnL    float64       `json:"totalPnL"`
+	TotalPnLPct float64       `json:"totalPnLPct"`
 }
 
 type HoldingView struct {
 	Symbol    string  `json:"symbol"`
-	Quantity  int     `json:"quantity"`
+	Quantity  float64 `json:"quantity"`
 	BuyPrice  float64 `json:"buyPrice"`
 	LastPrice float64 `json:"lastPrice"`
 	Value     float64 `json:"value"`
